@@ -1,6 +1,5 @@
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { isAxiosError } from 'axios';
 import { Image as ExpoImage } from 'expo-image';
 import { useState } from 'react';
@@ -8,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Image, Pressable, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS, SIZES, SPACING } from '../../const/theme';
+import { getGoogleIdToken } from '../../plugins/google-signin';
 import { useAuthStore } from '../../stores/auth.store';
 import styles from './styles';
 
@@ -53,30 +53,16 @@ const Login = () => {
     setIsSigningIn(true);
 
     try {
-      // Reads the client id from the env file
-      const webClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
-
-      // Tells Google which app is asking
-      GoogleSignin.configure({ webClientId });
-
-      // Checks that Google Play services is ready on the phone
-      await GoogleSignin.hasPlayServices();
-
-      // Opens the Google account screen
-      const response = await GoogleSignin.signIn();
+      // Opens the Google account screen and gets the Google token
+      const idToken = await getGoogleIdToken();
 
       // The user closed the account screen
-      if (response.type === 'cancelled') {
-        return;
-      }
-
-      // Without the Google token we have nothing to send to our backend
-      if (!response.data.idToken) {
+      if (!idToken) {
         return;
       }
 
       // Sends the Google token to our backend through the store
-      await login(response.data.idToken);
+      await login(idToken);
     } catch (error) {
       // The whole request error holds the Google token so only the status and the code are printed
       if (isAxiosError(error)) {
