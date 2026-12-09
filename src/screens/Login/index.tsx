@@ -1,12 +1,14 @@
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import { isAxiosError } from 'axios';
 import { Image as ExpoImage } from 'expo-image';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, Pressable, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS, SIZES, SPACING } from '../../const/theme';
+import { authService } from '../../services/auth.service';
 import styles from './styles';
 
 // Normalizes Turkish phone numbers and formats them for display
@@ -31,79 +33,45 @@ const formatPhone = (value: string): string => {
     .join(' ');
 };
 
-// Sends the Google token to our backend and gets our own token back
-const loginWithGoogle = async (idToken: string) => {
-  // 10.0.2.2 is the computer localhost when seen from the android emulator
-  const response = await fetch('http://10.0.2.2:3000/auth/google', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ idToken }),
-  });
-
-  // The backend said no so we stop here
-  if (!response.ok) {
-    throw new Error(`Login failed with status ${response.status}`);
-  }
-
-  // The backend answer has our token and the user info
-  return response.json();
-};
-
-// Starts the Google login and prints every step
+// Starts the Google login and sends the Google token to our backend
 const handleGoogleLogin = async () => {
-  console.log('Step 0 button pressed');
-
   try {
-    // Shows if the client id was read from the env file without printing it
+    // Reads the client id from the env file
     const webClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
-    console.log('Step 1 web client id exists', Boolean(webClientId));
 
     // Tells Google which app is asking
     GoogleSignin.configure({ webClientId });
-    console.log('Step 2 configure done');
 
     // Checks that Google Play services is ready on the phone
     await GoogleSignin.hasPlayServices();
-    console.log('Step 3 play services ready');
 
     // Opens the Google account screen
-    console.log('Step 4 opening the account screen');
     const response = await GoogleSignin.signIn();
-    console.log('Step 5 signIn finished with type', response.type);
 
     // The user closed the account screen
     if (response.type === 'cancelled') {
-      console.log('Step 6 user cancelled');
       return;
     }
 
-    // Prints what came back without printing the token itself
-    console.log('Step 6 login worked', {
-      hasIdToken: Boolean(response.data.idToken),
-      idTokenLength: response.data.idToken?.length,
-      email: response.data.user.email,
-      name: response.data.user.name,
-    });
-
     // Without the Google token we have nothing to send to our backend
     if (!response.data.idToken) {
-      console.log('Step 7 no idToken so nothing to send');
       return;
     }
 
     // Sends the Google token to our backend
-    console.log('Step 7 sending idToken to the backend');
-    const result = await loginWithGoogle(response.data.idToken);
+    const result = await authService.loginWithGoogle(response.data.idToken);
 
-    // Prints our answer without printing our token itself
-    console.log('Step 8 backend answered', {
-      user: result.user,
-      tokenLength: result.token?.length,
-    });
+    // Prints the user without printing our token
+    console.log('Login worked', result.user);
   } catch (error) {
-    // Prints the whole error so we can see the code and the message
-    console.log('Step X error', JSON.stringify(error, null, 2));
-    console.log('Step X error raw', error);
+    // The whole request error holds the Google token so only the status and the code are printed
+    if (isAxiosError(error)) {
+      console.log('Login failed', error.response?.status, error.code);
+      return;
+    }
+
+    // Other errors like the Google sign in ones do not hold the token
+    console.log('Login failed', error);
   }
 };
 
