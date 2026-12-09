@@ -11,4 +11,5 @@ export const COLORS = {
   goldTranslucentBackground: 'rgba(242, 181, 68, 0.14)',
   goldTranslucentBorder: 'rgba(242, 181, 68, 0.35)',
   notificationBadge: '#E5484D',
+  facebook: '#1877F2',
 } as const;
