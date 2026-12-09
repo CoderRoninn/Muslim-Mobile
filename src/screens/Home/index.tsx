@@ -8,12 +8,16 @@ import StreakCard from '../../components/Home/StreakCard';
 import VerseCard from '../../components/Home/VerseCard';
 import { SPACING } from '../../const/theme';
 import { QUICK_ACCESS_ITEMS } from '../../data/quickAccess';
+import { useAuthStore } from '../../stores/auth.store';
 import styles from './styles';
 
 const Home = () => {
   const insets = useSafeAreaInsets();
 
   const { t } = useTranslation();
+
+  // Name of the logged in user and undefined when there is no name
+  const name = useAuthStore((state) => state.user?.name);
 
   return (
     <ScrollView
@@ -27,7 +31,7 @@ const Home = () => {
       ]}
       showsVerticalScrollIndicator={false}
     >
-      <Header />
+      <Header name={name} />
       <PrayerCard />
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>
