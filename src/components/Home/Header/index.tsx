@@ -4,10 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, Text, View } from 'react-native';
 import { ANIMATION, SIZES } from '../../../const/theme';
+import { HeaderProps } from './props';
 import styles from './styles';
-
-// Dummy user name until the real data comes from the backend
-const USER_NAME = 'Doğukan Süme';
 
 // Fades the opacity to the given value and runs the callback when the animation ends
 const fadeTo = (
@@ -24,7 +22,7 @@ const fadeTo = (
   });
 };
 
-const Header = () => {
+const Header = ({ name }: HeaderProps) => {
   const { t } = useTranslation();
 
   // Decides whether the user name or the subtitle text is visible
@@ -35,6 +33,9 @@ const Header = () => {
 
   // Fades the text out then switches it and fades it back in on a timer
   useEffect(() => {
+    // Without a name the subtitle text stays and nothing needs to fade
+    if (!name) return;
+
     const interval = setInterval(() => {
       fadeTo(opacity, 0, () => {
         setShowName((previous) => !previous);
@@ -47,7 +48,7 @@ const Header = () => {
       clearInterval(interval);
       opacity.stopAnimation();
     };
-  }, [opacity]);
+  }, [opacity, name]);
 
   return (
     // Avatar then texts then notification button in one row
@@ -66,7 +67,7 @@ const Header = () => {
         <Text style={styles.title}>{t('home.header.title')}</Text>
         {/* Subtitle that fades between the user name and the subtitle text */}
         <Animated.Text style={[styles.subtitle, { opacity }]}>
-          {showName ? USER_NAME : t('home.header.subtitle')}
+          {showName && name ? name : t('home.header.subtitle')}
         </Animated.Text>
       </View>
       {/* Notification button with the unread count */}
