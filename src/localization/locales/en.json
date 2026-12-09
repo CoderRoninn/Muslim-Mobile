@@ -2,7 +2,8 @@
   "home": {
     "header": {
       "title": "With Greetings And Prayers",
-      "subtitle": "Tuesday, November 3"
+      "subtitle": "Tuesday, November 3",
+      "newUser": "New User"
     },
     "prayerCard": {
       "now": "Now",

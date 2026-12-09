@@ -25,6 +25,9 @@ const fadeTo = (
 const Header = ({ name }: HeaderProps) => {
   const { t } = useTranslation();
 
+  // The user name or a fallback text when the user has no name
+  const userName = name || t('home.header.newUser');
+
   // Decides whether the user name or the subtitle text is visible
   const [showName, setShowName] = useState(true);
 
@@ -33,9 +36,6 @@ const Header = ({ name }: HeaderProps) => {
 
   // Fades the text out then switches it and fades it back in on a timer
   useEffect(() => {
-    // Without a name the subtitle text stays and nothing needs to fade
-    if (!name) return;
-
     const interval = setInterval(() => {
       fadeTo(opacity, 0, () => {
         setShowName((previous) => !previous);
@@ -48,7 +48,7 @@ const Header = ({ name }: HeaderProps) => {
       clearInterval(interval);
       opacity.stopAnimation();
     };
-  }, [opacity, name]);
+  }, [opacity]);
 
   return (
     // Avatar then texts then notification button in one row
@@ -67,7 +67,7 @@ const Header = ({ name }: HeaderProps) => {
         <Text style={styles.title}>{t('home.header.title')}</Text>
         {/* Subtitle that fades between the user name and the subtitle text */}
         <Animated.Text style={[styles.subtitle, { opacity }]}>
-          {showName && name ? name : t('home.header.subtitle')}
+          {showName ? userName : t('home.header.subtitle')}
         </Animated.Text>
       </View>
       {/* Notification button with the unread count */}
