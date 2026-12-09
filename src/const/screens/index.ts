@@ -5,4 +5,6 @@ export const SCREENS = {
   PRAYER: 'Prayer',
   DISCOVER: 'Discover',
   PROFILE: 'Profile',
+  LOGIN: 'Login',
+  TABS: 'Tabs',
 } as const;
