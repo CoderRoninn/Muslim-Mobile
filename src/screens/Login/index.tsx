@@ -45,8 +45,13 @@ const Login = () => {
   const login = useAuthStore((state) => state.login);
   const isLoading = useAuthStore((state) => state.isLoading);
 
+  // True while the Google account step is running
+  const [isSigningIn, setIsSigningIn] = useState(false);
+
   // Starts the Google login and sends the Google token to our backend
   const handleGoogleLogin = async () => {
+    setIsSigningIn(true);
+
     try {
       // Reads the client id from the env file
       const webClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
@@ -81,6 +86,9 @@ const Login = () => {
 
       // Other errors like the Google sign in ones do not hold the token
       console.log('Login failed', error);
+    } finally {
+      // Opens the button again after success after an error and after a cancel
+      setIsSigningIn(false);
     }
   };
 
@@ -158,8 +166,8 @@ const Login = () => {
         <Pressable
           style={styles.socialButton}
           onPress={handleGoogleLogin}
-          // Stops a second press while the login request is running
-          disabled={isLoading}
+          // Stops a second press while the Google step or the login request is running
+          disabled={isLoading || isSigningIn}
         >
           <ExpoImage
             source={require('../../../assets/icons/googleIcon.svg')}
