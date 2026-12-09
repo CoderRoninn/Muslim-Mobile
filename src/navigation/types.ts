@@ -8,3 +8,9 @@ export type TabParamList = {
   [SCREENS.DISCOVER]: undefined;
   [SCREENS.PROFILE]: undefined;
 };
+
+// Screens of the root stack where undefined means the screen takes no params
+export type RootStackParamList = {
+  [SCREENS.LOGIN]: undefined;
+  [SCREENS.TABS]: undefined;
+};
