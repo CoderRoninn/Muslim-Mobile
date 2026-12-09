@@ -1,26 +1,52 @@
 import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
 import type { AuthState } from '../models/auth-state';
-import { saveToken } from '../plugins/storage';
+import { getToken, saveToken, zustandStorage } from '../plugins/storage';
 import { authService } from '../services/auth.service';
 
-export const useAuthStore = create<AuthState>((set) => ({
-  user: null,
-  token: null,
-  isLoading: false,
+export const useAuthStore = create<AuthState>()(
+  persist(
+    (set) => ({
+      user: null,
+      token: null,
+      isLoading: false,
+      // Starts true because the saved token is not read yet
+      isRestoring: true,
 
-  login: async (idToken) => {
-    set({ isLoading: true });
+      login: async (idToken) => {
+        set({ isLoading: true });
 
-    try {
-      const result = await authService.loginWithGoogle(idToken);
+        try {
+          const result = await authService.loginWithGoogle(idToken);
 
-      // The token goes to the encrypted storage and never to the normal one
-      await saveToken(result.token);
+          // The token goes to the encrypted storage and never to the normal one
+          await saveToken(result.token);
 
-      set({ user: result.user, token: result.token });
-    } finally {
-      // Runs after success and after an error so the loading never stays on
-      set({ isLoading: false });
+          set({ user: result.user, token: result.token });
+        } finally {
+          // Runs after success and after an error so the loading never stays on
+          set({ isLoading: false });
+        }
+      },
+
+      // Reads the saved token when the app opens so the user stays logged in
+      restoreToken: async () => {
+        try {
+          const token = await getToken();
+
+          set({ token });
+        } finally {
+          // Runs after success and after an error so the app never waits forever
+          set({ isRestoring: false });
+        }
+      },
+    }),
+    {
+      // Name under which the saved data is kept in the storage
+      name: 'auth-user',
+      storage: createJSONStorage(() => zustandStorage),
+      // Only the user is saved here and the token stays in the encrypted storage
+      partialize: (state) => ({ user: state.user }),
     }
-  },
-}));
+  )
+);
