@@ -8,7 +8,7 @@ export interface LoginWithGoogleResponse {
   token: string;
   user: {
     id: string;
-    email: string;
-    name: string;
+    email?: string;
+    name?: string;
   };
 }
