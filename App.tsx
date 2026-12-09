@@ -5,7 +5,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { COLORS } from './src/const/theme';
 // Runs the language setup when the app starts
 import './src/localization';
-import Login from './src/screens/Login';
+import RootNavigator from './src/navigation/RootNavigator';
 
 const App = () => {
   return (
@@ -17,8 +17,8 @@ const App = () => {
       <View style={{ flex: 1, backgroundColor: COLORS.background }}>
         {/* Holds the navigation state of the whole app */}
         <NavigationContainer>
-          {/* Login screen is the first screen while we test Google login */}
-          <Login />
+          {/* Shows the login or the tabs depending on the saved token */}
+          <RootNavigator />
         </NavigationContainer>
       </View>
     </SafeAreaProvider>
