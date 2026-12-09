@@ -8,6 +8,10 @@ export interface AuthState {
   token: string | null;
   // True while the login request is running
   isLoading: boolean;
+  // True while the app is still reading the saved token at the start
+  isRestoring: boolean;
   // Sends the Google token to our backend and keeps the answer
   login: (idToken: string) => Promise<void>;
+  // Reads the saved token from the phone and keeps it
+  restoreToken: () => Promise<void>;
 }
