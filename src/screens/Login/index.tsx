@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { Image, Pressable, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS, SIZES, SPACING } from '../../const/theme';
-import { authService } from '../../services/auth.service';
+import { useAuthStore } from '../../stores/auth.store';
 import styles from './styles';
 
 // Normalizes Turkish phone numbers and formats them for display
@@ -33,48 +33,6 @@ const formatPhone = (value: string): string => {
     .join(' ');
 };
 
-// Starts the Google login and sends the Google token to our backend
-const handleGoogleLogin = async () => {
-  try {
-    // Reads the client id from the env file
-    const webClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
-
-    // Tells Google which app is asking
-    GoogleSignin.configure({ webClientId });
-
-    // Checks that Google Play services is ready on the phone
-    await GoogleSignin.hasPlayServices();
-
-    // Opens the Google account screen
-    const response = await GoogleSignin.signIn();
-
-    // The user closed the account screen
-    if (response.type === 'cancelled') {
-      return;
-    }
-
-    // Without the Google token we have nothing to send to our backend
-    if (!response.data.idToken) {
-      return;
-    }
-
-    // Sends the Google token to our backend
-    const result = await authService.loginWithGoogle(response.data.idToken);
-
-    // Prints the user without printing our token
-    console.log('Login worked', result.user);
-  } catch (error) {
-    // The whole request error holds the Google token so only the status and the code are printed
-    if (isAxiosError(error)) {
-      console.log('Login failed', error.response?.status, error.code);
-      return;
-    }
-
-    // Other errors like the Google sign in ones do not hold the token
-    console.log('Login failed', error);
-  }
-};
-
 const Login = () => {
   const insets = useSafeAreaInsets();
 
@@ -82,6 +40,49 @@ const Login = () => {
 
   // Phone number kept in the input already formatted
   const [phone, setPhone] = useState('');
+
+  // The login action and the loading state of the auth store
+  const login = useAuthStore((state) => state.login);
+  const isLoading = useAuthStore((state) => state.isLoading);
+
+  // Starts the Google login and sends the Google token to our backend
+  const handleGoogleLogin = async () => {
+    try {
+      // Reads the client id from the env file
+      const webClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
+
+      // Tells Google which app is asking
+      GoogleSignin.configure({ webClientId });
+
+      // Checks that Google Play services is ready on the phone
+      await GoogleSignin.hasPlayServices();
+
+      // Opens the Google account screen
+      const response = await GoogleSignin.signIn();
+
+      // The user closed the account screen
+      if (response.type === 'cancelled') {
+        return;
+      }
+
+      // Without the Google token we have nothing to send to our backend
+      if (!response.data.idToken) {
+        return;
+      }
+
+      // Sends the Google token to our backend through the store
+      await login(response.data.idToken);
+    } catch (error) {
+      // The whole request error holds the Google token so only the status and the code are printed
+      if (isAxiosError(error)) {
+        console.log('Login failed', error.response?.status, error.code);
+        return;
+      }
+
+      // Other errors like the Google sign in ones do not hold the token
+      console.log('Login failed', error);
+    }
+  };
 
   return (
     // Keeps content below the status bar and the notch
@@ -154,7 +155,12 @@ const Login = () => {
       {/* Social login buttons for Google Apple and Facebook */}
       <View style={styles.socialRow}>
         {/* Google logo from the svg file */}
-        <Pressable style={styles.socialButton} onPress={handleGoogleLogin}>
+        <Pressable
+          style={styles.socialButton}
+          onPress={handleGoogleLogin}
+          // Stops a second press while the login request is running
+          disabled={isLoading}
+        >
           <ExpoImage
             source={require('../../../assets/icons/googleIcon.svg')}
             style={styles.socialIcon}
@@ -178,7 +184,7 @@ const Login = () => {
             name="facebook"
             brand
             size={SIZES.icon.medium}
-            color="#1877F2"
+            color={COLORS.facebook}
           />
         </Pressable>
       </View>
