@@ -25,8 +25,8 @@ const fadeTo = (
 const Header = ({ name }: HeaderProps) => {
   const { t } = useTranslation();
 
-  // The user name or a fallback text when the user has no name
-  const userName = name || t('home.header.newUser');
+  // The user name or a fallback text when the user has no name or only spaces
+  const userName = name?.trim() || t('home.header.newUser');
 
   // Decides whether the user name or the subtitle text is visible
   const [showName, setShowName] = useState(true);
