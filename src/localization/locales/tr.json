@@ -2,7 +2,8 @@
   "home": {
     "header": {
       "title": "Selam Ve Dua İle",
-      "subtitle": "Salı, 3 Kasım"
+      "subtitle": "Salı, 3 Kasım",
+      "newUser": "Yeni Kullanıcı"
     },
     "prayerCard": {
       "now": "Şimdi",
