@@ -48,8 +48,16 @@ const Login = () => {
   // True while the Google account step is running
   const [isSigningIn, setIsSigningIn] = useState(false);
 
+  // Temporary dev bypass until the backend and Apple login are ready
+  const handleAppleLogin = (): void => {
+    useAuthStore.setState({
+      token: 'dev-token',
+      user: { id: 'dev-user', name: 'Dev' },
+    });
+  };
+
   // Starts the Google login and sends the Google token to our backend
-  const handleGoogleLogin = async () => {
+  const handleGoogleLogin = async (): Promise<void> => {
     setIsSigningIn(true);
 
     try {
@@ -92,11 +100,11 @@ const Login = () => {
         />
       </View>
 
-      {/* Welcome title with a gold divider and a short subtitle */}
+      {/* Welcome text */}
       <View style={styles.titleGroup}>
         <Text style={styles.title}>{t('login.welcome')}</Text>
 
-        {/* Gold star between two thin lines */}
+        {/* Icon in the divider */}
         <View style={styles.divider}>
           <View style={styles.line} />
           <MaterialCommunityIcons
@@ -110,7 +118,7 @@ const Login = () => {
         <Text style={styles.subtitle}>{t('login.subtitle')}</Text>
       </View>
 
-      {/* Phone number field with a fixed country code */}
+      {/* Phone number input */}
       <View style={styles.phoneField}>
         <MaterialCommunityIcons
           name="phone-outline"
@@ -121,14 +129,14 @@ const Login = () => {
         <TextInput
           style={styles.phoneInput}
           value={phone}
-          onChangeText={(text) => setPhone(formatPhone(text))}
+          onChangeText={(text): void => setPhone(formatPhone(text))}
           placeholder={t('login.phone')}
           placeholderTextColor={COLORS.textMuted}
           keyboardType="phone-pad"
         />
       </View>
 
-      {/* Button that continues with the phone number */}
+      {/* Continue button */}
       <Pressable style={styles.continueButton}>
         <Text style={styles.continueText}>{t('login.continue')}</Text>
         <MaterialCommunityIcons
@@ -139,16 +147,16 @@ const Login = () => {
         />
       </Pressable>
 
-      {/* Text between the phone login and the social logins */}
+      {/* Divider between login methods */}
       <View style={styles.orDivider}>
         <View style={styles.orLine} />
         <Text style={styles.orText}>{t('login.or')}</Text>
         <View style={styles.orLine} />
       </View>
 
-      {/* Social login buttons for Google Apple and Facebook */}
+      {/* Social login buttons */}
       <View style={styles.socialRow}>
-        {/* Google logo from the svg file */}
+        {/* Google button */}
         <Pressable
           style={styles.socialButton}
           onPress={handleGoogleLogin}
@@ -162,8 +170,8 @@ const Login = () => {
           />
         </Pressable>
 
-        {/* Apple logo */}
-        <Pressable style={styles.socialButton}>
+        {/* Apple button */}
+        <Pressable style={styles.socialButton} onPress={handleAppleLogin}>
           <FontAwesome6
             name="apple"
             brand
@@ -172,7 +180,7 @@ const Login = () => {
           />
         </Pressable>
 
-        {/* Facebook logo in its brand blue */}
+        {/* Facebook button */}
         <Pressable style={styles.socialButton}>
           <FontAwesome6
             name="facebook"
