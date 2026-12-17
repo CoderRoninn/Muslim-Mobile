@@ -7,7 +7,8 @@ import Header from '../../components/Qibla/Header';
 import { SPACING } from '../../const/theme';
 import useQiblaDirection from '../../hooks/useQiblaDirection';
 import styles from './styles';
-
+ 
+// Runs the direction hook and passes the result to the compass
 const CompassSession = ({ active }: { active: boolean }) => {
   const direction = useQiblaDirection(active);
   return <Compass {...direction} />;
