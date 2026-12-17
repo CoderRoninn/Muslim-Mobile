@@ -6,22 +6,21 @@ import { authService } from '../services/auth.service';
 
 export const useAuthStore = create<AuthState>()(
   persist(
-    (set) => ({
+    (set): AuthState => ({
       user: null,
       token: null,
       isLoading: false,
       // Starts true because the saved token is not read yet
       isRestoring: true,
 
-      login: async (idToken) => {
+      login: async (idToken): Promise<void> => {
         set({ isLoading: true });
-
         try {
           const result = await authService.loginWithGoogle(idToken);
 
           // The token goes to the encrypted storage and never to the normal one
           await saveToken(result.token);
-
+          
           set({ user: result.user, token: result.token });
         } finally {
           // Runs after success and after an error so the loading never stays on
@@ -30,7 +29,7 @@ export const useAuthStore = create<AuthState>()(
       },
 
       // Reads the saved token when the app opens so the user stays logged in
-      restoreToken: async () => {
+      restoreToken: async (): Promise<void> => {
         try {
           const token = await getToken();
 
@@ -45,8 +44,13 @@ export const useAuthStore = create<AuthState>()(
       // Name under which the saved data is kept in the storage
       name: 'auth-user',
       storage: createJSONStorage(() => zustandStorage),
-      // Only the user is saved here and the token stays in the encrypted storage
-      partialize: (state) => ({ user: state.user }),
+      // Only the id and name are saved here, the email never reaches the phone storage
+      // and the token stays in the encrypted storage
+      partialize: (state): { user: AuthState['user'] } => ({
+        user: state.user
+          ? { id: state.user.id, name: state.user.name }
+          : null,
+      }),
     }
   )
 );
