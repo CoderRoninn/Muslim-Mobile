@@ -2,9 +2,9 @@ import { EARTH_RADIUS_KM, KAABA_COORDINATES, QIBLA_ALIGNMENT_TOLERANCE_DEGREES }
 import type { QiblaTurnDirection } from '../models/qibla-direction';
 
 // Converts degrees to radians for trig functions
-const toRadians = (degrees: number): number => (degrees * Math.PI) / 180;
+const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
 // Converts radians to degrees after trig functions
-const toDegrees = (radians: number): number => (radians * 180) / Math.PI;
+const toDegrees = (radians: number) => (radians * 180) / Math.PI;
 
 // Keeps an angle between 0 and 360
 export const normalizeAngle = (angle: number): number => {

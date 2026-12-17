@@ -6,14 +6,14 @@ import { authService } from '../services/auth.service';
 
 export const useAuthStore = create<AuthState>()(
   persist(
-    (set): AuthState => ({
+    (set) => ({
       user: null,
       token: null,
       isLoading: false,
       // Starts true because the saved token is not read yet
       isRestoring: true,
 
-      login: async (idToken): Promise<void> => {
+      login: async (idToken) => {
         set({ isLoading: true });
         try {
           const result = await authService.loginWithGoogle(idToken);
@@ -29,7 +29,7 @@ export const useAuthStore = create<AuthState>()(
       },
 
       // Reads the saved token when the app opens so the user stays logged in
-      restoreToken: async (): Promise<void> => {
+      restoreToken: async () => {
         try {
           const token = await getToken();
 
@@ -46,7 +46,7 @@ export const useAuthStore = create<AuthState>()(
       storage: createJSONStorage(() => zustandStorage),
       // Only the id and name are saved here, the email never reaches the phone storage
       // and the token stays in the encrypted storage
-      partialize: (state): { user: AuthState['user'] } => ({
+      partialize: (state) => ({
         user: state.user
           ? { id: state.user.id, name: state.user.name }
           : null,
