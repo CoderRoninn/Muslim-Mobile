@@ -12,7 +12,7 @@ import { useAuthStore } from '../../stores/auth.store';
 import styles from './styles';
 
 // Normalizes Turkish phone numbers and formats them for display
-const formatPhone = (value: string): string => {
+const formatPhone = (value: string) => {
   let digits = value.replace(/\D/g, '');
 
   if (digits.startsWith('0')) {
@@ -49,7 +49,7 @@ const Login = () => {
   const [isSigningIn, setIsSigningIn] = useState(false);
 
   // Temporary dev bypass until the backend and Apple login are ready
-  const handleAppleLogin = (): void => {
+  const handleAppleLogin = () => {
     useAuthStore.setState({
       token: 'dev-token',
       user: { id: 'dev-user', name: 'Dev' },
@@ -57,7 +57,7 @@ const Login = () => {
   };
 
   // Starts the Google login and sends the Google token to our backend
-  const handleGoogleLogin = async (): Promise<void> => {
+  const handleGoogleLogin = async () => {
     setIsSigningIn(true);
 
     try {
@@ -129,7 +129,7 @@ const Login = () => {
         <TextInput
           style={styles.phoneInput}
           value={phone}
-          onChangeText={(text): void => setPhone(formatPhone(text))}
+          onChangeText={(text) => setPhone(formatPhone(text))}
           placeholder={t('login.phone')}
           placeholderTextColor={COLORS.textMuted}
           keyboardType="phone-pad"
