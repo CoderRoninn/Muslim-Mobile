@@ -59,7 +59,7 @@ const Home = () => {
               title={t(item.titleKey)}
               onPress={
                 item.id === 'qibla'
-                  ? (): void => navigation.navigate(SCREENS.QIBLA)
+                  ? () => navigation.navigate(SCREENS.QIBLA)
                   : undefined
               }
             />
