@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, Text, View } from 'react-native';
 import { ANIMATION, SIZES } from '../../../const/theme';
-import { HeaderProps } from './props';
+import type { HeaderProps } from './props';
 import styles from './styles';
 
 // Fades the opacity to the given value and runs the callback when the animation ends

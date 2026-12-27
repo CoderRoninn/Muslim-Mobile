@@ -4,7 +4,7 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 import { COLORS, SIZES } from '../../../const/theme';
-import { HeaderProps } from './props';
+import type { HeaderProps } from './props';
 import styles from './styles';
 
 const Header = ({ onBackPress, onIconPress, locationLabel }: HeaderProps) => {

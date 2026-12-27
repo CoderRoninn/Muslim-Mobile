@@ -7,7 +7,7 @@ import Login from '../../screens/Login';
 import Qibla from '../../screens/Qibla';
 import { useAuthStore } from '../../stores/auth.store';
 import TabNavigator from '../TabNavigator';
-import { RootStackParamList } from '../types';
+import type { RootStackParamList } from '../types';
 
 // Stack navigator that knows the screen names from the param list
 const Stack = createNativeStackNavigator<RootStackParamList>();

@@ -1,5 +1,5 @@
 import { Image, Pressable, Text } from 'react-native';
-import { QuickAccessCardProps } from './props';
+import type { QuickAccessCardProps } from './props';
 import styles from './styles';
 
 const QuickAccessCard = ({ image, title, onPress }: QuickAccessCardProps) => {

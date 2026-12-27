@@ -11,7 +11,7 @@ import Home from '../../screens/Home';
 import Prayer from '../../screens/Prayer';
 import Profile from '../../screens/Profile';
 import Quran from '../../screens/Quran';
-import { TabParamList } from '../types';
+import type { TabParamList } from '../types';
 
 // Tab navigator that knows the screen names from the param list
 const Tab = createBottomTabNavigator<TabParamList>();

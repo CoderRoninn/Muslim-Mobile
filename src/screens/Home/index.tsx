@@ -12,7 +12,7 @@ import { SCREENS } from '../../const/screens';
 import { SPACING } from '../../const/theme';
 import { QUICK_ACCESS_ITEMS } from '../../data/quickAccess';
 import useCurrentLocation from '../../hooks/useCurrentLocation';
-import { RootStackParamList } from '../../navigation/types';
+import type { RootStackParamList } from '../../navigation/types';
 import { useAuthStore } from '../../stores/auth.store';
 import styles from './styles';
 
