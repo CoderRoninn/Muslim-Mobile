@@ -33,4 +33,10 @@ export const TYPOGRAPHY = {
     lineHeight: moderateScale(10),
     fontWeight: '700',
   },
+  // Big title used at the top of full screens like Qibla
+  screenTitle: {
+    fontSize: moderateScale(20),
+    lineHeight: moderateScale(26),
+    fontWeight: '700',
+  },
 } as const;
