@@ -42,6 +42,21 @@
       "dailyVerse": "Verse of the Day"
     }
   },
+  "qibla": {
+    "findingNorth": "Turn your phone slightly to find true north",
+    "northUnavailable": "True north unavailable. Check location services and reopen this screen.",
+    "turnRight": "Turn right",
+    "turnLeft": "Turn left",
+    "aligned": "You are facing the qibla",
+    "loading": "Calculating direction...",
+    "locationPermissionDenied": "Location permission is needed to find the qibla",
+    "locationUnavailable": "Could not get your location, try again",
+    "sensorUnavailable": "This device has no compass sensor",
+    "metalWarning": "Stay away from metal objects and electronic devices",
+    "angleLabel": "Qibla angle",
+    "distanceLabel": "Distance",
+    "headingLabel": "Heading"
+  },
   "tabs": {
     "home": "Home",
     "prayer": "Prayers",
