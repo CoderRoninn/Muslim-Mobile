@@ -1,16 +1,27 @@
 import AntDesign from '@expo/vector-icons/AntDesign';
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import { COLORS, SIZES } from '../../../const/theme';
 import type { PrayerCardProps } from './props';
 import styles from './styles';
 
-// Dummy prayer time until the real data comes from the backend
-const PRAYER_TIME = '19:29';
-
 const PrayerCard = ({ placeNames }: PrayerCardProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  // Shows the current time of the phone
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const interval = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const currentTime = now.toLocaleTimeString(i18n.language, {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
 
   return (
     <View style={styles.container}>
@@ -40,8 +51,8 @@ const PrayerCard = ({ placeNames }: PrayerCardProps) => {
           </View>
         )}
       </View>
-      {/* Time of the current prayer */}
-      <Text style={styles.time}>{PRAYER_TIME}</Text>
+      {/* Current time */}
+      <Text style={styles.time}>{currentTime}</Text>
       {/* Remaining time until the next prayer */}
       <Text style={styles.remaining}>{t('home.prayerCard.remaining')}</Text>
       {/* Footer with a link to all prayer times */}
