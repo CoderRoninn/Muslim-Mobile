@@ -13,4 +13,5 @@ export type TabParamList = {
 export type RootStackParamList = {
   [SCREENS.LOGIN]: undefined;
   [SCREENS.TABS]: undefined;
+  [SCREENS.QIBLA]: undefined;
 };
