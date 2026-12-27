@@ -1,10 +1,10 @@
 import { useIsFocused } from '@react-navigation/native';
-import * as Location from 'expo-location';
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
+import { locationService } from '../services/location.service';
 import { useLocationStore } from '../stores/location.store';
 
-let prompt: ReturnType<typeof Location.requestForegroundPermissionsAsync> | null = null;
+let prompt: ReturnType<typeof locationService.requestPermission> | null = null;
 
 export default function useCurrentLocation({ requestPermission = false } = {}) {
   const focused = useIsFocused();
@@ -27,11 +27,11 @@ export default function useCurrentLocation({ requestPermission = false } = {}) {
 
     async function load() {
       try {
-        let permission = await (prompt ?? Location.getForegroundPermissionsAsync());
+        let permission = await (prompt ?? locationService.getPermission());
         if (closed) return;
         if (requestPermission && permission.status === 'undetermined' && permission.canAskAgain) {
-          prompt ??= Location.requestForegroundPermissionsAsync().then((response) =>
-            response.granted ? Location.getForegroundPermissionsAsync() : response
+          prompt ??= locationService.requestPermission().then((response) =>
+            response.granted ? locationService.getPermission() : response
           ).finally(() => {
             prompt = null;
           });
