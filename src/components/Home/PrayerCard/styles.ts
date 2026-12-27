@@ -51,8 +51,11 @@ const styles = StyleSheet.create({
   },
   rightGroup: {
     alignItems: 'flex-end',
+    flexShrink: 1,
+    marginLeft: SPACING.small,
   },
   location: {
+    textAlign: 'right',
     fontSize: TYPOGRAPHY.label.fontSize,
     lineHeight: TYPOGRAPHY.label.lineHeight,
     fontWeight: TYPOGRAPHY.label.fontWeight,

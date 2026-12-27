@@ -3,12 +3,13 @@ import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import { COLORS, SIZES } from '../../../const/theme';
+import type { PrayerCardProps } from './props';
 import styles from './styles';
 
 // Dummy prayer time until the real data comes from the backend
 const PRAYER_TIME = '19:29';
 
-const PrayerCard = () => {
+const PrayerCard = ({ placeNames }: PrayerCardProps) => {
   const { t } = useTranslation();
 
   return (
@@ -29,11 +30,15 @@ const PrayerCard = () => {
           {/* Moon icon */}
           <AntDesign name="moon" size={SIZES.icon.small} color={COLORS.gold} />
         </View>
-        {/* District and country of the user */}
-        <View style={styles.rightGroup}>
-          <Text style={styles.location}>{t('home.prayerCard.district')}</Text>
-          <Text style={styles.location}>{t('home.prayerCard.country')}</Text>
-        </View>
+        {placeNames.length > 0 && (
+          <View style={styles.rightGroup}>
+            {placeNames.map((name, index) => (
+              <Text key={name} style={styles.location} numberOfLines={1}>
+                {name}{index < placeNames.length - 1 ? ',' : ''}
+              </Text>
+            ))}
+          </View>
+        )}
       </View>
       {/* Time of the current prayer */}
       <Text style={styles.time}>{PRAYER_TIME}</Text>

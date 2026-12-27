@@ -8,6 +8,7 @@ import {
   normalizeSignedAngle,
 } from '../utils/qibla';
 import useCompassRotation from './useCompassRotation';
+import useCurrentLocation from './useCurrentLocation';
 
 type DirectionState = Omit<QiblaDirectionResult, 'heading'>;
 const INITIAL: DirectionState = {
@@ -18,25 +19,22 @@ const INITIAL: DirectionState = {
   hasTrueNorth: false,
 };
 
-const FIX_TTL_MS = 60_000;
-
-const useQiblaDirection = (active: boolean): QiblaDirectionResult => {
+const useQiblaDirection = (): QiblaDirectionResult & { locationLabel: string | null } => {
+  const { coords, status, placeNames } = useCurrentLocation();
+  const locationLabel = placeNames.join(', ') || null;
   const { heading, onHeading, pause } = useCompassRotation();
   const [state, setState] = useState(INITIAL);
-  const prompt = useRef<ReturnType<typeof Location.requestForegroundPermissionsAsync> | null>(null);
-  const asked = useRef(false);
-  const fix = useRef<{
-    position: ReturnType<typeof Location.getCurrentPositionAsync>;
-    expires: number;
-    declination: number | null;
-  } | null>(null);
+  const calibration = useRef<{ coords: Location.LocationObjectCoords; offset: number } | null>(null);
 
   useEffect(() => {
-    if (!active) return;
+    setState(INITIAL);
+    if (!coords) return;
+    const sessionCoords = coords;
     let closed = false;
     let reference: Location.LocationSubscription | undefined;
     let startupTimeout: ReturnType<typeof setTimeout> | undefined;
-    let hasTrueNorth = false;
+    const offset = calibration.current?.coords === coords ? calibration.current.offset : null;
+    let hasTrueNorth = offset !== null;
     let direction: QiblaTurnDirection | null = null;
     let unsubscribeHeading: (() => void) | undefined;
 
@@ -57,46 +55,7 @@ const useQiblaDirection = (active: boolean): QiblaDirectionResult => {
     };
 
     const start = async () => {
-      let coords: Location.LocationObjectCoords;
-      try {
-        // A permission prompt can pause and resume this effect before Android
-        // delivers its result. Share that request and never re-prompt on resume.
-        let permission = await (prompt.current ?? Location.getForegroundPermissionsAsync());
-        if (closed) return;
-        if (!permission.granted && permission.canAskAgain && !asked.current) {
-          asked.current = true;
-          prompt.current = Location.requestForegroundPermissionsAsync().finally(() => {
-            prompt.current = null;
-          });
-          permission = await prompt.current;
-          if (permission.granted && !closed) {
-            permission = await Location.getForegroundPermissionsAsync();
-          }
-        }
-        if (closed) return;
-        if (!permission.granted) {
-          fix.current = null;
-          return fail('permissionDenied');
-        }
-        // Reuse an in-flight location request across short system interruptions.
-        if (!fix.current || Date.now() >= fix.current.expires) {
-          fix.current = {
-            position: Location.getCurrentPositionAsync(),
-            expires: Date.now() + FIX_TTL_MS,
-            declination: null,
-          };
-        }
-        ({ coords } = await fix.current.position);
-      } catch {
-        if (closed) return;
-        fix.current = null;
-        return fail('locationUnavailable');
-      }
-      if (closed || !fix.current) return;
-      const sessionFix = fix.current;
-      hasTrueNorth = sessionFix.declination !== null;
-
-      const { latitude, longitude } = coords;
+      const { latitude, longitude } = sessionCoords;
       const qiblaBearing = calculateQiblaBearing(latitude, longitude);
       const qiblaDistanceKm = calculateQiblaDistanceKm(latitude, longitude);
 
@@ -112,7 +71,7 @@ const useQiblaDirection = (active: boolean): QiblaDirectionResult => {
         // subscriptions running indefinitely or claim magnetic north is true.
         startupTimeout = setTimeout(() => fail('northUnavailable'), 20000);
         NitroCompass.setLocation(latitude, longitude);
-        NitroCompass.setDeclination(sessionFix.declination ?? 0);
+        NitroCompass.setDeclination(offset ?? 0);
 
         // Only Nitro drives the dial. React gets the first fix and discrete
         // direction changes, never a stream of raw heading values.
@@ -147,7 +106,7 @@ const useQiblaDirection = (active: boolean): QiblaDirectionResult => {
           const offset = normalizeSignedAngle(trueHeading - magHeading);
           if (!Number.isFinite(offset)) return;
           NitroCompass.setDeclination(offset);
-          sessionFix.declination = offset;
+          calibration.current = { coords: sessionCoords, offset };
           hasTrueNorth = true;
           direction = null;
           reference?.remove();
@@ -164,9 +123,9 @@ const useQiblaDirection = (active: boolean): QiblaDirectionResult => {
 
     void start();
     return stop;
-  }, [active, onHeading, pause]);
+  }, [coords, onHeading, pause]);
 
-  return { ...state, heading };
+  return { ...state, status: status === 'ready' ? state.status : status, heading, locationLabel };
 };
 
 export default useQiblaDirection;

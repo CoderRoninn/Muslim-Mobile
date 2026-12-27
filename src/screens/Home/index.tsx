@@ -11,12 +11,14 @@ import VerseCard from '../../components/Home/VerseCard';
 import { SCREENS } from '../../const/screens';
 import { SPACING } from '../../const/theme';
 import { QUICK_ACCESS_ITEMS } from '../../data/quickAccess';
+import useCurrentLocation from '../../hooks/useCurrentLocation';
 import { RootStackParamList } from '../../navigation/types';
 import { useAuthStore } from '../../stores/auth.store';
 import styles from './styles';
 
 const Home = () => {
   const insets = useSafeAreaInsets();
+  const { placeNames } = useCurrentLocation({ requestPermission: true });
 
   const { t } = useTranslation();
 
@@ -39,7 +41,7 @@ const Home = () => {
       showsVerticalScrollIndicator={false}
     >
       <Header name={name} />
-      <PrayerCard />
+      <PrayerCard placeNames={placeNames} />
       {/* Quick access section */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>

@@ -7,7 +7,7 @@ import { COLORS, SIZES } from '../../../const/theme';
 import { HeaderProps } from './props';
 import styles from './styles';
 
-const Header = ({ onBackPress, onIconPress }: HeaderProps) => {
+const Header = ({ onBackPress, onIconPress, locationLabel }: HeaderProps) => {
   const { t } = useTranslation();
 
   return (
@@ -36,17 +36,12 @@ const Header = ({ onBackPress, onIconPress }: HeaderProps) => {
         </Pressable>
       </View>
 
-      {/* Location row, same district and country text as the home prayer card */}
-      <View style={styles.locationRow}>
-        <EvilIcons
-          name="location"
-          size={SIZES.icon.medium}
-          color={COLORS.textMuted}
-        />
-        <Text style={styles.location}>
-          {t('home.prayerCard.district')} {t('home.prayerCard.country')}
-        </Text>
-      </View>
+      {locationLabel && (
+        <View style={styles.locationRow}>
+          <EvilIcons name="location" size={SIZES.icon.medium} color={COLORS.textMuted} />
+          <Text style={styles.location}>{locationLabel}</Text>
+        </View>
+      )}
 
       {/* Warns that nearby metal objects or electronics can throw off the compass */}
       <View style={styles.warningRow}>
