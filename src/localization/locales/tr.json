@@ -42,6 +42,21 @@
       "dailyVerse": "Günün Ayeti"
     }
   },
+  "qibla": {
+    "findingNorth": "Gerçek kuzey için telefonu hafifçe çevir",
+    "northUnavailable": "Gerçek kuzey belirlenemedi. Konumu kontrol edip ekranı tekrar aç.",
+    "turnRight": "Sağa dön",
+    "turnLeft": "Sola dön",
+    "aligned": "Kıbleye hizalandın",
+    "loading": "Yön hesaplanıyor...",
+    "locationPermissionDenied": "Kıbleyi bulmak için konum izni gerekiyor",
+    "locationUnavailable": "Konumun alınamadı, tekrar dene",
+    "sensorUnavailable": "Cihazında pusula sensörü bulunamadı",
+    "metalWarning": "Metal nesnelerden ve elektronik cihazlardan uzak dur",
+    "angleLabel": "Kıble açısı",
+    "distanceLabel": "Uzaklık",
+    "headingLabel": "Yönün"
+  },
   "tabs": {
     "home": "Ana Sayfa",
     "prayer": "Namazlar",
