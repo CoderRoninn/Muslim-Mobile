@@ -4,6 +4,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { SCREENS } from '../../const/screens';
 import { COLORS } from '../../const/theme';
 import Login from '../../screens/Login';
+import Qibla from '../../screens/Qibla';
 import { useAuthStore } from '../../stores/auth.store';
 import TabNavigator from '../TabNavigator';
 import { RootStackParamList } from '../types';
@@ -49,9 +50,13 @@ const RootNavigator = () => {
         contentStyle: { backgroundColor: COLORS.background },
       }}
     >
-      {/* Only one of the two screens exists at a time so the login changes the screen by itself */}
+      {/* Only one of the two branches exists at a time so the login changes the screen by itself */}
       {token ? (
-        <Stack.Screen name={SCREENS.TABS} component={TabNavigator} />
+        <>
+          <Stack.Screen name={SCREENS.TABS} component={TabNavigator} />
+          {/* Pushed on top of the tabs so it keeps the tab bar hidden and opens with a back gesture */}
+          <Stack.Screen name={SCREENS.QIBLA} component={Qibla} />
+        </>
       ) : (
         <Stack.Screen name={SCREENS.LOGIN} component={Login} />
       )}
