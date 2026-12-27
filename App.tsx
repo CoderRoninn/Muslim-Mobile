@@ -17,7 +17,7 @@ const App = () => {
       <View style={{ flex: 1, backgroundColor: COLORS.background }}>
         {/* Holds the navigation state of the whole app */}
         <NavigationContainer>
-          {/* Shows the login or the tabs depending on the saved token */}
+          {/* Root of the app's navigation tree */}
           <RootNavigator />
         </NavigationContainer>
       </View>

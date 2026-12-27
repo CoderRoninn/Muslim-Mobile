@@ -7,4 +7,5 @@ export const SCREENS = {
   PROFILE: 'Profile',
   LOGIN: 'Login',
   TABS: 'Tabs',
+  QIBLA: 'Qibla',
 } as const;

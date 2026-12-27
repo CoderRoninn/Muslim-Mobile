@@ -1,8 +1,7 @@
 import axios from 'axios';
 import { API } from '../const/api';
 
-// Backend address from the env file and 10.0.2.2 is the computer localhost seen from the android emulator
-// The emulator address is only used while developing
+// 10.0.2.2 is the emulator address for local development
 const API_URL =
   process.env.EXPO_PUBLIC_API_URL ?? (__DEV__ ? 'http://10.0.2.2:3000' : '');
 

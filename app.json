@@ -27,7 +27,14 @@
       "expo-localization",
       "expo-image",
       "@react-native-google-signin/google-signin",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Muslim, kıble yönünü hesaplamak için konumunu kullanmak istiyor."
+        }
+      ],
+      "react-native-nitro-compass"
     ],
     "extra": {
       "eas": {

@@ -8,8 +8,6 @@
     "prayerCard": {
       "now": "Now",
       "prayerName": "Isha",
-      "district": "Bağlar,",
-      "country": "Turkey",
       "remaining": "7h 31m until Fajr time",
       "viewAll": "View all prayer times"
     },
@@ -41,6 +39,27 @@
       "dailyStreak": "Daily Worship Streak",
       "dailyVerse": "Verse of the Day"
     }
+  },
+  "qibla": {
+    "directions": {
+      "north": "N",
+      "east": "E",
+      "south": "S",
+      "west": "W"
+    },
+    "findingNorth": "Turn your phone slightly to find true north",
+    "northUnavailable": "True north unavailable. Check location services and reopen this screen.",
+    "turnRight": "Turn right",
+    "turnLeft": "Turn left",
+    "aligned": "You are facing the qibla",
+    "loading": "Calculating direction...",
+    "locationPermissionDenied": "Location permission is needed to find the qibla",
+    "locationUnavailable": "Could not get your location, try again",
+    "sensorUnavailable": "This device has no compass sensor",
+    "metalWarning": "Stay away from metal objects and electronic devices",
+    "angleLabel": "Qibla angle",
+    "distanceLabel": "Distance",
+    "headingLabel": "Heading"
   },
   "tabs": {
     "home": "Home",

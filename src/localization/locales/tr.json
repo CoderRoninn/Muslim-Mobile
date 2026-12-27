@@ -8,8 +8,6 @@
     "prayerCard": {
       "now": "Şimdi",
       "prayerName": "Yatsı",
-      "district": "Bağlar,",
-      "country": "Türkiye",
       "remaining": "İmsak vaktine 7 sa 31 dk kaldı",
       "viewAll": "Tüm namaz vakitlerini görüntüle"
     },
@@ -41,6 +39,27 @@
       "dailyStreak": "Günlük İbadet Serisi",
       "dailyVerse": "Günün Ayeti"
     }
+  },
+  "qibla": {
+    "directions": {
+      "north": "K",
+      "east": "D",
+      "south": "G",
+      "west": "B"
+    },
+    "findingNorth": "Gerçek kuzey için telefonu hafifçe çevir",
+    "northUnavailable": "Gerçek kuzey belirlenemedi. Konumu kontrol edip ekranı tekrar aç.",
+    "turnRight": "Sağa dön",
+    "turnLeft": "Sola dön",
+    "aligned": "Kıbleye hizalandın",
+    "loading": "Yön hesaplanıyor...",
+    "locationPermissionDenied": "Kıbleyi bulmak için konum izni gerekiyor",
+    "locationUnavailable": "Konumun alınamadı, tekrar dene",
+    "sensorUnavailable": "Cihazında pusula sensörü bulunamadı",
+    "metalWarning": "Metal nesnelerden ve elektronik cihazlardan uzak dur",
+    "angleLabel": "Kıble açısı",
+    "distanceLabel": "Uzaklık",
+    "headingLabel": "Yönün"
   },
   "tabs": {
     "home": "Ana Sayfa",
