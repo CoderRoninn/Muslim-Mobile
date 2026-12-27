@@ -1,6 +1,5 @@
 import { StyleSheet } from 'react-native';
 import { COLORS, SIZES, SPACING, TYPOGRAPHY } from '../../const/theme';
-import { scale } from '../../utils/responsive';
 
 const styles = StyleSheet.create({
   container: {
@@ -11,9 +10,9 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.background,
   },
   logoContainer: {
-    width: scale(200),
-    height: scale(200),
-    marginTop: scale(100),
+    width: 200,
+    height: 200,
+    marginTop: 100,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -36,7 +35,7 @@ const styles = StyleSheet.create({
   },
   phoneField: {
     width: '100%',
-    height: scale(48),
+    height: 48,
     flexDirection: 'row',
     alignItems: 'center',
     gap: SPACING.medium,
@@ -59,7 +58,7 @@ const styles = StyleSheet.create({
   },
   continueButton: {
     width: '100%',
-    height: scale(48),
+    height: 48,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: SIZES.radius.large,
@@ -79,7 +78,7 @@ const styles = StyleSheet.create({
     gap: SPACING.medium,
   },
   orLine: {
-    width: scale(90),
+    width: 90,
     height: 1,
     backgroundColor: COLORS.goldTranslucentBorder,
   },
@@ -110,7 +109,7 @@ const styles = StyleSheet.create({
     gap: SPACING.small,
   },
   line: {
-    width: scale(60),
+    width: 60,
     height: 1,
     backgroundColor: COLORS.gold,
   },

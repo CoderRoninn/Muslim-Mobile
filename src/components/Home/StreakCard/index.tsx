@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import Svg, { Circle, Image as SvgImage } from 'react-native-svg';
 import { COLORS, SIZES, SPACING } from '../../../const/theme';
-import { scale } from '../../../utils/responsive';
 import styles from './styles';
 
 // Dummy daily goals until the real data comes from the backend
@@ -14,8 +13,8 @@ const GOALS = [
   { id: 'dua', titleKey: 'home.streakCard.goals.dua', done: false },
 ];
 
-const RING_SIZE = scale(96);
-const IMAGE_SIZE = scale(64);
+const RING_SIZE = 96;
+const IMAGE_SIZE = 64;
 const RING_STROKE = SPACING.small;
 const SEGMENT_GAP = SPACING.extraSmall;
 const RING_CENTER = RING_SIZE / 2;

@@ -1,8 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { COLORS, SIZES, SPACING, TYPOGRAPHY } from '../../../const/theme';
-import { scale } from '../../../utils/responsive';
 
-const CHECKBOX_SIZE = scale(20);
+const CHECKBOX_SIZE = 20;
 
 const styles = StyleSheet.create({
   container: {

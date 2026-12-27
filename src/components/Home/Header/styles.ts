@@ -1,12 +1,11 @@
 import { StyleSheet } from 'react-native';
 import { COLORS, SIZES, SPACING, TYPOGRAPHY } from '../../../const/theme';
-import { scale } from '../../../utils/responsive';
 
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: scale(12),
+    gap: 12,
   },
   avatarContainer: {
     width: SIZES.circle.large,

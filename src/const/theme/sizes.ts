@@ -1,29 +1,27 @@
-import { scale } from '../../utils/responsive';
-
-// Component sizes scaled to the screen width
+// Component sizes
 export const SIZES = {
   icon: {
-    extraSmall: scale(16),
-    small: scale(20),
-    medium: scale(24),
-    large: scale(48),
+    extraSmall: 16,
+    small: 20,
+    medium: 24,
+    large: 48,
   },
   circle: {
-    extraSmall: scale(8),
-    small: scale(16),
-    medium: scale(36),
-    large: scale(48),
+    extraSmall: 8,
+    small: 16,
+    medium: 36,
+    large: 48,
   },
   card: {
-    width: scale(90),
-    height: scale(80),
+    width: 90,
+    height: 80,
   },
   radius: {
-    extraSmall: scale(6),
-    small: scale(8),
-    large: scale(20),
+    extraSmall: 6,
+    small: 8,
+    large: 20,
   },
   tabBar: {
-    height: scale(54),
+    height: 64,
   },
 } as const;

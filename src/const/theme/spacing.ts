@@ -1,13 +1,11 @@
-import { scale } from '../../utils/responsive';
-
-// Spacing values scaled to the screen width
+// Spacing values
 export const SPACING = {
-  extraSmall: scale(4),
-  small: scale(8),
-  medium: scale(12),
-  large: scale(16),
-  extraLarge: scale(20),
-  huge: scale(24),
-  massive: scale(28),
-  giant: scale(32),
+  extraSmall: 4,
+  small: 8,
+  medium: 12,
+  large: 16,
+  extraLarge: 20,
+  huge: 24,
+  massive: 28,
+  giant: 32,
 } as const;
