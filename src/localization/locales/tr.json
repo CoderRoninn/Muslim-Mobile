@@ -41,6 +41,12 @@
     }
   },
   "qibla": {
+    "directions": {
+      "north": "K",
+      "east": "D",
+      "south": "G",
+      "west": "B"
+    },
     "findingNorth": "Gerçek kuzey için telefonu hafifçe çevir",
     "northUnavailable": "Gerçek kuzey belirlenemedi. Konumu kontrol edip ekranı tekrar aç.",
     "turnRight": "Sağa dön",

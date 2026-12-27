@@ -41,6 +41,12 @@
     }
   },
   "qibla": {
+    "directions": {
+      "north": "N",
+      "east": "E",
+      "south": "S",
+      "west": "W"
+    },
     "findingNorth": "Turn your phone slightly to find true north",
     "northUnavailable": "True north unavailable. Check location services and reopen this screen.",
     "turnRight": "Turn right",
