@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
-import { HEADER_COMPASS_GAP } from '../../const/qibla';
 import { COLORS, SPACING } from '../../const/theme';
+import { scale } from '../../utils/responsive';
 
 const styles = StyleSheet.create({
   container: {
@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: SPACING.extraLarge,
-    gap: HEADER_COMPASS_GAP,
+    gap: scale(48),
   },
 });
 

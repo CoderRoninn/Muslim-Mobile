@@ -1,5 +1,6 @@
 import * as Location from 'expo-location';
 import { useEffect, useRef, useState } from 'react';
+import { COMPASS_STARTUP_TIMEOUT_MS } from '../const/qibla';
 import type { QiblaDirectionResult, QiblaTurnDirection } from '../models/qibla-direction';
 import {
   calculateQiblaBearing,
@@ -69,7 +70,7 @@ const useQiblaDirection = (): QiblaDirectionResult & { locationLabel: string | n
 
         // Some phones never supply a true heading. Do not leave both
         // subscriptions running indefinitely or claim magnetic north is true.
-        startupTimeout = setTimeout(() => fail('northUnavailable'), 20000);
+        startupTimeout = setTimeout(() => fail('northUnavailable'), COMPASS_STARTUP_TIMEOUT_MS);
         NitroCompass.setLocation(latitude, longitude);
         NitroCompass.setDeclination(offset ?? 0);
 

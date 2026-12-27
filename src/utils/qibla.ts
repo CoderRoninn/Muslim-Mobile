@@ -1,4 +1,9 @@
-import { EARTH_RADIUS_KM, KAABA_COORDINATES, QIBLA_ALIGNMENT_TOLERANCE_DEGREES } from '../const/qibla';
+import {
+  EARTH_RADIUS_KM,
+  KAABA_COORDINATES,
+  QIBLA_ALIGNMENT_HYSTERESIS_DEGREES,
+  QIBLA_ALIGNMENT_TOLERANCE_DEGREES,
+} from '../const/qibla';
 import type { QiblaTurnDirection } from '../models/qibla-direction';
 
 // Converts degrees to radians for trig functions
@@ -26,7 +31,8 @@ export const getTurnDirection = (
   previous: QiblaTurnDirection | null
 ): QiblaTurnDirection => {
   const delta = normalizeSignedAngle(bearing - heading);
-  const tolerance = QIBLA_ALIGNMENT_TOLERANCE_DEGREES + (previous === 'aligned' ? 2 : 0);
+  const extraMargin = previous === 'aligned' ? QIBLA_ALIGNMENT_HYSTERESIS_DEGREES : 0;
+  const tolerance = QIBLA_ALIGNMENT_TOLERANCE_DEGREES + extraMargin;
   if (Math.abs(delta) <= tolerance) return 'aligned';
   return delta > 0 ? 'right' : 'left';
 };

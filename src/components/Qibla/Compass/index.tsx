@@ -72,7 +72,7 @@ const Compass = ({
       <View style={styles.svgWrapper}>
         <Dial heading={heading} bearing={ready ? qiblaBearing : null} />
         <View style={styles.turnBadge}>
-          {status !== 'ready' || !hasTrueNorth ? (
+          {!ready ? (
             <Text style={styles.statusText}>
               {t(status === 'ready' ? 'qibla.findingNorth' : STATUS_MESSAGE_KEYS[status])}
             </Text>
